@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TCDR-300 平板导热系数测定仪 · 北京天畅通达仪器有限公司</title>
+<meta name="description" content="TCDR-300 平板导热系数测定仪，依据 GB/T 10294-2008 防护热板法设计的双平板法检测设备，用于测量匀质板状绝热保温材料及非良导热材料的导热系数。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TCDR-300 平板导热系数测定仪">
+<meta property="og:description" content="GB/T 10294-2008 防护热板法 · 双平板法 · 微机自动控制 · 测定范围 0.01–2 W/(m·K)">
+<meta property="og:image" content="assets/product.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23143a8f'/%3E%3Cpath d='M18 22h28M32 22v22M18 44h28' stroke='%2331e0f0' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+/* ===== 基础 ===== */
+:root{
+  --bg:#050912;
+  --bg-2:#070e1b;
+  --surface:rgba(255,255,255,.035);
+  --line:rgba(120,160,220,.16);
+  --line-strong:rgba(120,170,230,.32);
+  --txt:#e9eefa;
+  --muted:#93a5c0;
+  --cyan:#31e0f0;
+  --blue:#2f7dff;
+  --radius:18px;
+  --max:1200px;
+  --ease:cubic-bezier(.16,.84,.3,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);color:var(--txt);
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  font-weight:400;line-height:1.75;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:rgba(49,224,240,.28);color:#fff}
+.mono{font-family:"Space Grotesk","Noto Sans SC",sans-serif}
+.progress{position:fixed;left:0;top:0;height:2px;width:0;z-index:120;
+  background:linear-gradient(90deg,var(--cyan),var(--blue));box-shadow:0 0 14px rgba(49,224,240,.8)}
+.wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
+section{position:relative;padding:clamp(72px,9vw,128px) 0}
+.grid-bg{position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(120,170,230,.06) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(120,170,230,.06) 1px,transparent 1px);
+  background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,#000 30%,transparent 78%);
+  mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,#000 30%,transparent 78%)}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0}
+
+/* ===== 导航 ===== */
+.nav{position:sticky;top:0;z-index:100;transition:background .4s var(--ease),border-color .4s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(5,9,18,.82);backdrop-filter:blur(16px) saturate(140%);border-bottom-color:var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:24px;height:74px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo-mark{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:0 0 auto;
+  background:linear-gradient(145deg,#1b4fd6,#0d2a63);border:1px solid rgba(120,190,255,.45);
+  box-shadow:0 0 0 1px rgba(49,224,240,.12) inset,0 8px 22px rgba(20,80,220,.35)}
+.logo-mark span{font-size:13px;font-weight:900;letter-spacing:.04em;line-height:1.05;text-align:center;color:#eaf6ff}
+.brand-txt{display:flex;flex-direction:column;line-height:1.25}
+.brand-txt b{font-size:15px;font-weight:700;letter-spacing:.01em}
+.brand-txt em{font-style:normal;font-size:9.5px;letter-spacing:.16em;color:var(--muted);font-family:"Space Grotesk",sans-serif}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-links a{position:relative;padding:9px 13px;font-size:13.5px;color:#c3d2e8;border-radius:8px;transition:color .3s}
+.nav-links a::after{content:"";position:absolute;left:13px;right:13px;bottom:4px;height:1px;
+  background:linear-gradient(90deg,var(--cyan),transparent);transform:scaleX(0);transform-origin:left;
+  transition:transform .45s var(--ease)}
+.nav-links a:hover{color:#fff}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-cta{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;font-size:13px;
+  border:1px solid rgba(49,224,240,.45);color:#d8f7ff;background:rgba(49,224,240,.07);transition:.35s var(--ease);white-space:nowrap}
+.nav-cta:hover{background:rgba(49,224,240,.16);box-shadow:0 0 24px rgba(49,224,240,.28);transform:translateY(-1px)}
+.dot-live{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.72)}}
+.burger{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:10px;background:transparent;
+  align-items:center;justify-content:center;gap:4px;flex-direction:column;cursor:pointer}
+.burger i{display:block;width:17px;height:1.5px;background:#dbe8fb}
+.mobile-menu{display:none;padding:8px 0 18px}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:12px 4px;border-bottom:1px solid rgba(120,160,220,.12);font-size:15px;color:#cfdcef}
+
+/* ===== Hero ===== */
+.hero{position:relative;display:flex;align-items:center;overflow:hidden;min-height:min(88vh,840px);
+  padding-top:clamp(44px,7vh,80px);padding-bottom:clamp(50px,7vh,84px)}
+.hero-bg{position:absolute;inset:-9%;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;filter:blur(26px) saturate(.7) brightness(.28);transform:scale(1.05)}
+.hero-bg::after{content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 76% 24%,rgba(24,90,220,.28),transparent 58%),
+    linear-gradient(100deg,rgba(5,9,18,.98) 10%,rgba(5,9,18,.92) 48%,rgba(5,9,18,.7) 80%,rgba(5,9,18,.96) 100%),
+    linear-gradient(0deg,var(--bg) 2%,transparent 46%)}
+#heroCanvas{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.7}
+.hero-in{position:relative;z-index:2;width:min(var(--max),calc(100% - 48px));margin-inline:auto;
+  display:grid;grid-template-columns:1.06fr .94fr;gap:clamp(26px,4vw,56px);align-items:center}
+
+.hero-visual{position:relative}
+.hero-visual::before{content:"";position:absolute;inset:-14% -8%;z-index:0;pointer-events:none;
+  background:radial-gradient(circle at 52% 50%,rgba(31,107,255,.3),transparent 66%);filter:blur(34px)}
+.frame{position:relative;z-index:1;border-radius:20px;overflow:hidden;display:grid;place-items:center;
+  padding:clamp(14px,2.2vw,30px);
+  background:
+    radial-gradient(circle at 50% 38%,rgba(48,124,230,.34),rgba(8,16,30,0) 66%),
+    linear-gradient(165deg,#0c1b30,#050b14 62%,#040910);
+  border:1px solid rgba(130,195,255,.26);box-shadow:0 34px 84px rgba(0,14,44,.6);
+  animation:floaty 8s ease-in-out infinite}
+.frame img{width:auto;height:auto;max-width:100%;max-height:min(60vh,620px);
+  filter:drop-shadow(0 26px 42px rgba(0,4,12,.6)) saturate(.97)}
+.frame::after{content:"";position:absolute;left:0;right:0;top:-38%;height:30%;pointer-events:none;
+  background:linear-gradient(180deg,rgba(49,224,240,0),rgba(49,224,240,.16),rgba(49,224,240,0));
+  animation:scan 6s linear infinite}
+@keyframes scan{0%{top:-38%}100%{top:112%}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.chip{position:absolute;z-index:3;display:flex;align-items:center;gap:9px;padding:9px 14px;border-radius:11px;
+  background:rgba(6,14,26,.84);backdrop-filter:blur(10px);border:1px solid rgba(120,190,255,.32);
+  font-size:12px;color:#d7e8fb;white-space:nowrap;box-shadow:0 10px 26px rgba(0,12,34,.5)}
+.chip b{font-family:"Space Grotesk",sans-serif;color:var(--cyan);font-size:12.5px;letter-spacing:.04em}
+.chip-tr{top:-15px;right:16px}
+.chip-bl{bottom:-16px;left:18px}
+
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-family:"Space Grotesk",sans-serif;
+  font-size:11px;letter-spacing:.26em;color:#9fd8ef;text-transform:uppercase}
+.eyebrow::before{content:"";width:34px;height:1px;background:linear-gradient(90deg,var(--cyan),transparent)}
+.hero h1{margin:20px 0 0;font-size:clamp(30px,4.2vw,56px);line-height:1.16;font-weight:900;letter-spacing:-.01em}
+.hero h1 .grad{background:linear-gradient(120deg,#8ff0ff 0%,#4fb4ff 45%,#2f7dff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line span{display:inline-block;transform:translateY(112%);animation:rise 1.05s var(--ease) forwards}
+.hero h1 .line:nth-child(2) span{animation-delay:.12s}
+@keyframes rise{to{transform:translateY(0)}}
+.model{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:6px 14px 6px 8px;border-radius:999px;
+  border:1px solid rgba(120,190,255,.3);background:rgba(49,224,240,.06);font-size:12.5px;color:#bfe6f7}
+.model b{font-family:"Space Grotesk",sans-serif;font-size:13px;letter-spacing:.06em;color:#03121f;background:var(--cyan);
+  padding:3px 9px;border-radius:999px}
+.hero-sub{max-width:600px;margin-top:22px;font-size:clamp(14px,1.5vw,16.5px);color:#c2d2e8;font-weight:300;
+  opacity:0;animation:fadeUp .9s var(--ease) .55s forwards}
+.hero-sub b{color:#fff;font-weight:500}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero-kpi{display:flex;flex-wrap:wrap;gap:clamp(18px,3vw,44px);margin-top:38px;
+  opacity:0;animation:fadeUp .9s var(--ease) .72s forwards}
+.kpi{display:flex;flex-direction:column;gap:2px;position:relative;padding-left:14px}
+.kpi::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:2px;
+  background:linear-gradient(180deg,var(--cyan),rgba(47,125,255,0))}
+.kpi b{font-family:"Space Grotesk",sans-serif;font-size:clamp(19px,2.4vw,27px);font-weight:700;line-height:1.15;
+  color:#f2f8ff;letter-spacing:-.01em;white-space:nowrap}
+.kpi b i{font-style:normal;font-size:.52em;color:var(--cyan);margin-left:2px}
+.kpi span{font-size:12px;color:var(--muted);letter-spacing:.03em;white-space:nowrap}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px;
+  opacity:0;animation:fadeUp .9s var(--ease) .9s forwards}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font-size:14.5px;
+  font-weight:500;transition:.4s var(--ease);position:relative;overflow:hidden}
+.btn-primary{background:linear-gradient(100deg,#1f6bff,#31e0f0);color:#03121f;font-weight:700;
+  box-shadow:0 12px 34px rgba(31,107,255,.32)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 44px rgba(49,224,240,.42)}
+.btn-ghost{border:1px solid var(--line-strong);color:#dbe8fb;background:rgba(255,255,255,.02)}
+.btn-ghost:hover{border-color:rgba(49,224,240,.6);background:rgba(49,224,240,.08);transform:translateY(-2px)}
+.scroll-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;display:flex;
+  flex-direction:column;align-items:center;gap:8px;font-size:10px;letter-spacing:.24em;color:#7f93b0;
+  font-family:"Space Grotesk",sans-serif;opacity:0;animation:fadeUp 1s .5s forwards}
+.scroll-hint i{width:1px;height:34px;background:linear-gradient(180deg,var(--cyan),transparent);position:relative;overflow:hidden}
+.scroll-hint i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:#fff;animation:scrollDown 2s infinite}
+@keyframes scrollDown{0%{top:-40%}60%,100%{top:100%}}
+
+/* 跑马灯 */
+.marquee{position:relative;border-block:1px solid var(--line);background:rgba(9,17,31,.6);overflow:hidden}
+.marquee-track{display:flex;width:max-content;animation:slide 34s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-item{display:flex;align-items:center;gap:12px;padding:16px 32px;font-size:13px;color:#b9cae2;white-space:nowrap}
+.marquee-item svg{flex:0 0 auto;color:var(--cyan);opacity:.9}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* 区块标题 */
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;flex-wrap:wrap;
+  margin-bottom:clamp(36px,4.5vw,58px)}
+.sec-idx{font-family:"Space Grotesk",sans-serif;font-size:12px;letter-spacing:.28em;color:var(--cyan);opacity:.85}
+.sec-head h2{margin-top:10px;font-size:clamp(25px,3.2vw,40px);font-weight:900;line-height:1.2;letter-spacing:-.01em}
+.sec-head h2 em{font-style:normal;background:linear-gradient(100deg,#8fd4ff,#2f7dff 70%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.sec-head p{max-width:430px;font-size:13.8px;color:var(--muted);font-weight:300;line-height:1.9}
+
+/* ===== 概述 ===== */
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,4.5vw,64px);align-items:start}
+.about-copy p{color:#c2d2e8;font-size:15px;font-weight:300;line-height:2}
+.about-copy p+p{margin-top:16px}
+.about-copy strong{color:#fff;font-weight:500}
+.hl-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
+.hl{padding:20px;border-radius:14px;border:1px solid var(--line);
+  background:linear-gradient(160deg,rgba(20,42,74,.5),rgba(8,15,28,.5));transition:.45s var(--ease)}
+.hl:hover{transform:translateY(-3px);border-color:rgba(49,224,240,.4)}
+.hl b{display:block;font-family:"Space Grotesk",sans-serif;font-size:clamp(18px,2vw,23px);line-height:1.2;color:#f4f9ff}
+.hl b i{font-style:normal;font-size:.6em;color:var(--cyan)}
+.hl span{display:block;margin-top:6px;font-size:12px;color:var(--muted)}
+.std-card{position:relative;border-radius:var(--radius);border:1px solid rgba(90,160,240,.28);overflow:hidden;
+  background:linear-gradient(140deg,rgba(16,44,86,.9),rgba(6,12,24,.94));padding:clamp(24px,3vw,34px)}
+.std-card::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(120,170,230,.05) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(120,170,230,.05) 1px,transparent 1px);
+  background-size:36px 36px;
+  -webkit-mask-image:radial-gradient(circle at 80% 10%,#000,transparent 72%);
+  mask-image:radial-gradient(circle at 80% 10%,#000,transparent 72%)}
+.std-card .k{position:relative;font-size:11px;letter-spacing:.2em;color:#8fb3d6;font-family:"Space Grotesk",sans-serif}
+.std-card .code{position:relative;display:block;margin-top:12px;font-family:"Space Grotesk",sans-serif;
+  font-size:clamp(24px,3vw,32px);font-weight:700;color:#eaf6ff;letter-spacing:-.01em}
+.std-card .name{position:relative;margin-top:10px;font-size:13.5px;color:#c3d6ec;font-weight:300;line-height:1.9}
+.std-card .tagline{position:relative;margin-top:18px;padding-top:16px;border-top:1px solid rgba(120,170,230,.18);
+  font-size:12.5px;color:#8fa8c4}
+.figure{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#0a1424}
+.figure img{width:100%;height:clamp(260px,34vw,420px);object-fit:cover}
+.corner{position:absolute;width:20px;height:20px;border:1px solid rgba(49,224,240,.7);z-index:2;pointer-events:none}
+.corner.tl{top:12px;left:12px;border-right:0;border-bottom:0}
+.corner.br{bottom:12px;right:12px;border-left:0;border-top:0}
+
+/* ===== 参数表 ===== */
+.spec-wrap{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:rgba(7,14,26,.7)}
+.spec-grid{display:grid;grid-template-columns:1fr 1fr}
+.spec-cell{display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:19px 26px;border-bottom:1px solid rgba(120,160,220,.12);transition:.35s}
+.spec-cell:nth-child(odd){border-right:1px solid rgba(120,160,220,.12)}
+.spec-cell:hover{background:rgba(49,224,240,.05)}
+.spec-cell span{font-size:13.5px;color:#9fb4cf;white-space:nowrap}
+.spec-cell b{font-family:"Space Grotesk","Noto Sans SC",sans-serif;font-size:14.5px;font-weight:400;
+  color:#e8f1fb;text-align:right}
+.spec-cell.hot b{color:var(--cyan)}
+.spec-note{margin-top:18px;font-size:12.5px;color:var(--muted);font-weight:300;padding-left:14px;
+  border-left:1px solid rgba(49,224,240,.4)}
+/* 适用材料 */
+.mat-card{margin-top:16px;border-radius:var(--radius);border:1px solid var(--line);padding:clamp(22px,2.6vw,28px);
+  background:linear-gradient(155deg,rgba(18,40,72,.55),rgba(7,14,26,.72))}
+.mat-card .k{font-size:10.5px;letter-spacing:.2em;color:#8fb3d6;font-family:"Space Grotesk",sans-serif}
+.mat-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.mat-chips span{padding:6px 12px;border-radius:999px;font-size:12.5px;color:#cfe2f5;
+  border:1px solid rgba(120,190,255,.24);background:rgba(49,224,240,.05)}
+.mat-card p{margin-top:16px;font-size:12.8px;color:var(--muted);font-weight:300;line-height:1.85}
+
+/* ===== 原理与结构 ===== */
+.prin{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(28px,4vw,52px);align-items:center}
+.prin-copy p{font-size:14.8px;color:#c2d2e8;font-weight:300;line-height:2}
+.prin-list{display:grid;gap:12px;margin-top:24px}
+.prin-list div{display:flex;gap:12px;font-size:13.5px;color:#b9cae2;font-weight:300;line-height:1.8}
+.prin-list div b{flex:0 0 auto;font-family:"Space Grotesk",sans-serif;font-size:11px;letter-spacing:.1em;
+  color:var(--cyan);padding-top:5px}
+.shot{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);
+  background:#fff;padding:14px}
+.shot img{width:100%;height:auto;border-radius:8px}
+.shot .cap{position:absolute;left:0;right:0;bottom:0;padding:11px 16px;font-size:12px;color:#dbe9fb;
+  background:linear-gradient(0deg,rgba(6,14,26,.92),rgba(6,14,26,.35) 70%,transparent)}
+.struct{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:clamp(38px,4.5vw,56px);
+  background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.struct-item{padding:clamp(20px,2.4vw,28px);background:rgba(7,15,28,.9);transition:.45s var(--ease)}
+.struct-item:hover{background:rgba(14,32,58,.94)}
+.struct-item .no{font-family:"Space Grotesk",sans-serif;font-size:11px;letter-spacing:.18em;color:rgba(49,224,240,.7)}
+.struct-item h4{margin:12px 0 8px;font-size:14.5px;font-weight:700;line-height:1.4}
+.struct-item p{font-size:12.6px;color:var(--muted);font-weight:300;line-height:1.8}
+
+/* ===== 操作 ===== */
+.manual{border:1px solid var(--line);border-radius:var(--radius);padding:clamp(22px,2.6vw,30px);
+  background:linear-gradient(155deg,rgba(20,44,80,.5),rgba(7,14,26,.7));
+  display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(18px,3vw,36px);align-items:start}
+.manual h4{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700}
+.manual h4::before{content:"";width:16px;height:1px;background:var(--cyan)}
+.manual p{margin-top:14px;font-size:13.6px;color:#c0d1e6;font-weight:300;line-height:1.95}
+.manual p b{color:#fff;font-weight:500}
+.mini{display:grid;gap:10px;margin-top:14px}
+.mini div{display:flex;gap:10px;font-size:12.8px;color:#b9cae2;font-weight:300;line-height:1.7}
+.mini div i{flex:0 0 auto;width:5px;height:5px;border-radius:50%;background:var(--cyan);margin-top:8px}
+.steps{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(24px,3vw,40px);margin-top:6px}
+.step{display:flex;gap:15px;padding:16px 0;border-bottom:1px solid rgba(120,160,220,.12)}
+.step .n{flex:0 0 30px;height:30px;border-radius:9px;display:grid;place-items:center;
+  font-family:"Space Grotesk",sans-serif;font-size:12px;color:#9fe8f6;
+  background:rgba(49,224,240,.1);border:1px solid rgba(49,224,240,.3)}
+.step p{font-size:13.4px;color:#c6d5ea;font-weight:300;line-height:1.8}
+.step p b{color:#fff;font-weight:500}
+.soft-head{display:flex;align-items:baseline;gap:14px;margin-top:clamp(40px,5vw,60px)}
+.soft-head span{font-family:"Space Grotesk",sans-serif;font-size:11px;letter-spacing:.2em;color:var(--cyan)}
+.soft-head h3{font-size:clamp(17px,2vw,21px);font-weight:700}
+.soft-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px;align-items:start}
+.soft{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(160deg,rgba(16,34,60,.6),rgba(7,14,26,.8));padding:10px}
+.soft img{width:100%;height:auto;border-radius:7px;border:1px solid rgba(120,160,220,.14)}
+.soft .cap{padding:11px 5px 3px;font-size:12px;color:#9fb4cf}
+
+/* ===== 安全 / 注意事项 ===== */
+.note-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,28px)}
+.note-card{border:1px solid var(--line);border-radius:var(--radius);padding:clamp(22px,3vw,32px);
+  background:linear-gradient(160deg,rgba(18,38,68,.5),rgba(7,14,26,.72))}
+.note-card h4{display:flex;align-items:center;gap:10px;font-size:15.5px;font-weight:700;margin-bottom:6px}
+.note-card h4 span{font-family:"Space Grotesk",sans-serif;font-size:10.5px;letter-spacing:.18em;color:#8fb3d6;font-weight:400}
+.note-card h4::before{content:"";width:16px;height:1px;background:var(--cyan)}
+.note-card ul{list-style:none;display:grid;gap:12px;margin-top:16px}
+.note-card li{display:flex;gap:11px;font-size:13.2px;color:#c0d1e6;font-weight:300;line-height:1.85}
+.note-card li i{flex:0 0 auto;width:5px;height:5px;border-radius:50%;background:var(--cyan);margin-top:9px;
+  box-shadow:0 0 8px rgba(49,224,240,.8)}
+.note-card li b{color:#fff;font-weight:500}
+
+/* ===== 装箱 / 保修 ===== */
+.pack-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(18px,3vw,28px);align-items:start}
+.pack{width:100%;border-collapse:collapse;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.pack th{background:rgba(49,224,240,.06);padding:13px 16px;font-size:12.5px;color:#9fb4cf;text-align:left;font-weight:400;
+  border-bottom:1px solid var(--line)}
+.pack td{padding:13px 16px;font-size:13.5px;color:#dfeaf8;border-bottom:1px solid rgba(120,160,220,.1)}
+.pack tr:last-child td{border-bottom:0}
+.pack td:last-child,.pack th:last-child{text-align:center;width:88px}
+.warranty{border:1px solid var(--line);border-radius:var(--radius);padding:clamp(22px,3vw,30px);
+  background:linear-gradient(155deg,rgba(20,44,80,.5),rgba(7,14,26,.7))}
+.warranty h4{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700}
+.warranty h4::before{content:"";width:16px;height:1px;background:var(--cyan)}
+.warranty ol{list-style:none;counter-reset:w;margin-top:16px;display:grid;gap:12px}
+.warranty li{counter-increment:w;position:relative;padding-left:28px;font-size:13.2px;color:#c0d1e6;
+  font-weight:300;line-height:1.9}
+.warranty li::before{content:counter(w);position:absolute;left:0;top:2px;width:18px;height:18px;border-radius:50%;
+  display:grid;place-items:center;font-family:"Space Grotesk",sans-serif;font-size:10.5px;color:#9fe8f6;
+  background:rgba(49,224,240,.1);border:1px solid rgba(49,224,240,.32)}
+
+/* ===== 联系 ===== */
+.contact-card{position:relative;border-radius:24px;overflow:hidden;border:1px solid rgba(90,160,240,.28);
+  background:linear-gradient(130deg,rgba(16,44,86,.92),rgba(6,12,24,.96) 55%,rgba(10,30,60,.9));
+  padding:clamp(30px,4.6vw,58px)}
+.contact-card::before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(49,224,240,.22),transparent 65%);pointer-events:none}
+.contact-in{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(26px,4vw,52px);align-items:center}
+.contact h2{font-size:clamp(24px,3.2vw,38px);font-weight:900;line-height:1.3}
+.contact h2 span{display:block;font-size:.4em;font-weight:300;color:#9fb6d2;margin-top:14px;letter-spacing:.02em;line-height:1.8}
+.contact-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.info-list{display:grid;gap:2px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.info-row{display:flex;gap:14px;align-items:flex-start;padding:16px 20px;background:rgba(6,13,25,.86)}
+.info-row .k{font-size:10.5px;letter-spacing:.14em;color:#7f93b0;font-family:"Space Grotesk",sans-serif;flex:0 0 62px;padding-top:3px}
+.info-row .v{font-size:13.5px;color:#dfeaf8;line-height:1.7}
+.info-row .v a:hover{color:var(--cyan)}
+
+footer{border-top:1px solid var(--line);padding:36px 0 28px;background:#040810}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px;color:#7488a4}
+.foot .links{display:flex;gap:20px;flex-wrap:wrap}
+.foot a:hover{color:var(--cyan)}
+
+[data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease);
+  transition-delay:var(--d,0s)}
+[data-reveal].in{opacity:1;transform:none}
+
+@media(max-width:1000px){
+  .hero-in,.about-grid,.prin,.pack-grid,.contact-in{grid-template-columns:1fr}
+  .struct{grid-template-columns:1fr 1fr}
+  .manual{grid-template-columns:1fr}
+  .hero{min-height:auto}
+  .hero-visual{margin-top:34px;max-width:420px;margin-inline:auto}
+  .hero-bg{inset:-4%}
+  .note-grid{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  .nav-links,.nav-cta{display:none}
+  .burger{display:flex}
+  .struct,.spec-grid,.steps{grid-template-columns:1fr}
+  .spec-cell:nth-child(odd){border-right:0}
+  .soft-grid,.hl-grid{grid-template-columns:1fr}
+  .hero h1 .line span{transform:none;animation:none}
+  .hero-sub,.hero-kpi,.hero-actions{opacity:1;animation:none}
+  .scroll-hint{display:none}
+  .spec-cell{padding:15px 18px}
+  section{padding:58px 0}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  [data-reveal]{opacity:1;transform:none}
+  .hero h1 .line span{transform:none}
+  .hero-sub,.hero-kpi,.hero-actions,.scroll-hint{opacity:1}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">
+      <span class="logo-mark"><span>天<br>通</span></span>
+      <span class="brand-txt">
+        <b>北京天畅通达仪器有限公司</b>
+        <em>TIANCHANGTONGDA INSTRUMENT</em>
+      </span>
+    </a>
+    <nav class="nav-links">
+      <a href="#about">产品概述</a>
+      <a href="#spec">技术参数</a>
+      <a href="#principle">原理结构</a>
+      <a href="#operation">操作说明</a>
+      <a href="#contact">联系我们</a>
+    </nav>
+    <a class="nav-cta" href="tel:01061208229"><span class="dot-live"></span><span>010-61208229</span></a>
+    <button class="burger" id="burger" aria-label="打开菜单"><i></i><i></i><i></i></button>
+  </div>
+  <div class="mobile-menu wrap" id="mobileMenu">
+    <a href="#about">产品概述</a>
+    <a href="#spec">技术参数</a>
+    <a href="#principle">原理结构</a>
+    <a href="#operation">操作说明</a>
+    <a href="#safety">安全事项</a>
+    <a href="#contact">联系我们</a>
+    <a href="tel:01061208229" style="color:#31e0f0">拨打电话 010-61208229</a>
+  </div>
+</header>
+
+<!-- ===== Hero ===== -->
+<section class="hero" id="top">
+  <div class="hero-bg"><img src="assets/product.jpg" alt=""></div>
+  <canvas id="heroCanvas"></canvas>
+  <div class="hero-in">
+    <div class="hero-copy">
+      <span class="eyebrow">TCDR-300 · GUARDED HOT PLATE METHOD</span>
+      <h1>
+        <span class="line"><span>平板导热系数</span></span>
+        <span class="line"><span class="grad">测定仪</span></span>
+      </h1>
+      <div class="model"><b>TCDR-300</b><span>双平板法 · 微机自动控制</span></div>
+      <p class="hero-sub">
+        依据 <b>GB/T 10294-2008</b>《绝热材料稳态热阻及有关特性的测定 防护热板法》设计的新型双平板法检测设备，
+        用于测量各种匀质板状绝热保温材料及非良导热材料的导热系数。
+      </p>
+      <div class="hero-kpi">
+        <div class="kpi"><b>0.01–2</b><span>测定范围 W/(m·K)</span></div>
+        <div class="kpi"><b>≤3<i>%</i></b><span>测试准确度</span></div>
+        <div class="kpi"><b>≤1<i>%</i></b><span>测试重复性</span></div>
+        <div class="kpi"><b>≤55<i>mm</i></b><span>试件厚度</span></div>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#spec">
+          <span>查看技术参数</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#contact"><span>获取报价与资料</span></a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="frame">
+        <span class="corner tl"></span><span class="corner br"></span>
+        <img src="assets/device.png" alt="TCDR-300 平板导热系数测定仪整机外观">
+      </div>
+      <div class="chip chip-tr"><span>整机外观</span></div>
+      <div class="chip chip-bl"><b>TCDR-300</b><span>平板导热系数测定仪</span></div>
+    </div>
+  </div>
+  <div class="scroll-hint"><i></i><span>SCROLL</span></div>
+</section>
+
+<!-- 跑马灯 -->
+<div class="marquee">
+  <div class="marquee-track" id="marquee">
+    <div class="marquee-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span>GB/T 10294-2008 防护热板法</span></div>
+    <div class="marquee-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span>双试件防护板法</span></div>
+    <div class="marquee-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span>微机自动控制与自诊断</span></div>
+    <div class="marquee-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span>气动压紧 · 免人工调整</span></div>
+    <div class="marquee-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span>18B20 数字温度传感器</span></div>
+    <div class="marquee-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span>制冷机构 · 不受环境温度影响</span></div>
+  </div>
+</div>
+
+<!-- ===== 产品概述 ===== -->
+<section id="about">
+  <div class="grid-bg"></div>
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div>
+        <span class="sec-idx">01 / OVERVIEW</span>
+        <h2>产品<em>概述</em></h2>
+      </div>
+      <p>微机自动控制、智能化程度高，是目前国内开展此类检测项目的理想选择。</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-copy">
+        <div data-reveal>
+          <p>
+            TCDR-300 平板导热系数测定仪是按照 <strong>GB/T 10294-2008</strong>《绝热材料稳态热阻及有关特性的测定
+            防护热板法》设计的一种<strong>双平板法</strong>新型检测设备，用于测量各种匀质板状绝热保温材料及非良导热材料的导热系数。
+          </p>
+          <p>
+            测定仪采用微机自动控制系统，控温、计算、温度采集与报告输出一体化，
+            人机对话窗口实时显示各面温度值，并具备<strong>自诊断功能</strong>，运行状态一目了然。
+          </p>
+        </div>
+        <div class="hl-grid" data-reveal style="--d:.1s">
+          <div class="hl"><b>0.01–2<i> W/(m·K)</i></b><span>导热系数测定范围</span></div>
+          <div class="hl"><b>≤3<i>%</i></b><span>测试准确度</span></div>
+          <div class="hl"><b>≤1<i>%</i></b><span>测试重复性</span></div>
+          <div class="hl"><b>≤55<i> mm</i></b><span>试件厚度</span></div>
+        </div>
+      </div>
+
+      <div data-reveal style="--d:.12s">
+        <div class="std-card">
+          <span class="k">依据标准 / STANDARD</span>
+          <b class="code">GB/T 10294-2008</b>
+          <p class="name">《绝热材料稳态热阻及有关特性的测定 防护热板法》</p>
+          <p class="tagline">双试件防护板法 · 计量板 150×150 mm · 防护板 300×300 mm</p>
+        </div>
+        <div class="mat-card">
+          <span class="k">适用材料 / MATERIALS</span>
+          <div class="mat-chips">
+            <span>岩棉制品</span><span>玻璃棉</span><span>聚氨酯板</span><span>酚醛泡沫</span>
+            <span>EPS / XPS 板</span><span>泡沫玻璃</span><span>真空绝热板</span><span>气凝胶毡</span>
+            <span>硅酸铝纤维</span><span>复合保温板</span>
+          </div>
+          <p>适用于匀质板状绝热保温材料及非良导热材料；计量区 150×150 mm、防护区 300×300 mm，试件厚度 ≤55 mm，上下两面需平整平行。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 技术参数 ===== -->
+<section id="spec">
+  <div class="grid-bg"></div>
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div>
+        <span class="sec-idx">02 / SPECIFICATIONS</span>
+        <h2>技术<em>参数</em></h2>
+      </div>
+      <p>以下参数依据 GB/T 10294-2008 防护热板法测定。</p>
+    </div>
+
+    <div class="spec-wrap" data-reveal>
+      <div class="spec-grid">
+        <div class="spec-cell"><span>外形尺寸</span><b>1090 × 690 × 1630 mm</b></div>
+        <div class="spec-cell"><span>试件规格</span><b>计量 150×150 / 防护 300×300</b></div>
+        <div class="spec-cell"><span>试件厚度</span><b>≤ 55 mm</b></div>
+        <div class="spec-cell hot"><span>导热系数测定范围</span><b>0.01 – 2 W/(m·K)</b></div>
+        <div class="spec-cell"><span>冷板温度</span><b>5 ℃ – 50 ℃</b></div>
+        <div class="spec-cell"><span>热板温度</span><b>≤ 70 ℃</b></div>
+        <div class="spec-cell hot"><span>测试准确度</span><b>≤ 3 %</b></div>
+        <div class="spec-cell hot"><span>测试重复性</span><b>≤ 1 %</b></div>
+        <div class="spec-cell"><span>配带动力</span><b>3 kW，220 V</b></div>
+        <div class="spec-cell"><span>控制方式</span><b>微机自动控制</b></div>
+      </div>
+    </div>
+    <p class="spec-note" data-reveal>电源标准 AC220V±10%，50Hz；首次试机前必须接入地线。</p>
+  </div>
+</section>
+
+<!-- ===== 原理与结构 ===== -->
+<section id="principle">
+  <div class="orb" style="width:420px;height:420px;left:-160px;top:8%;background:rgba(31,107,255,.16)"></div>
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div>
+        <span class="sec-idx">03 / PRINCIPLE</span>
+        <h2>工作原理与<em>装置结构</em></h2>
+      </div>
+      <p>双试件防护板法（GB/T 10294-2008）：在稳态条件下建立一维恒定热流，由计量加热单元与冷板单元形成稳定温差。</p>
+    </div>
+
+    <div class="prin">
+      <div class="prin-copy" data-reveal>
+        <p>
+          在稳态条件下，防护热板装置的中心计量区域内，在具有平行表面的均匀板状试件中，
+          建立类似于以两个平行匀温平板为界的无限大平板中存在的一维恒定热流，由此计算材料的导热系数。
+        </p>
+        <div class="prin-list">
+          <div><b>计量</b><span>采用铝板作为加热面板，导热性能高、热惯性小，板面温度更均匀，测量结果更精确。</span></div>
+          <div><b>防护</b><span>防护单元与计量单元采用相同面板材料，精确控制隔缝两侧温差，降低测试误差。</span></div>
+          <div><b>外防护</b><span>软木防护套作为外防护单元，使实验环境条件更稳定，有利于提高测试精度。</span></div>
+          <div><b>测量</b><span>美国达拉斯 18B20 数字式温度传感器与高精度直流功率传感器，数据采集更准确。</span></div>
+        </div>
+      </div>
+      <div class="shot" data-reveal style="--d:.1s">
+        <img src="assets/diagram.png" alt="双试件防护热板法结构示意图">
+        <div class="cap">双试件防护板法结构示意 · 气缸压紧 / 冷板 / 试件 / 计量板 / 防护板</div>
+      </div>
+    </div>
+
+    <div class="struct" data-reveal>
+      <div class="struct-item">
+        <span class="no">/ 01</span>
+        <h4>微机自动控制系统</h4>
+        <p>计算机输出信号经 I/O 与 D/A 转换控制执行元件，实现控温、计算、温度采集、报告打印与曲线显示，具备自诊断功能。</p>
+      </div>
+      <div class="struct-item">
+        <span class="no">/ 02</span>
+        <h4>计量加热单元</h4>
+        <p>铝板加热面板，高导热、热惯性小，加热板面温度更均匀，提高测量精度。</p>
+      </div>
+      <div class="struct-item">
+        <span class="no">/ 03</span>
+        <h4>冷板单元</h4>
+        <p>恒温水箱控制两块冷板温度，温度可设定，微机自动控制两侧温差趋于一致。</p>
+      </div>
+      <div class="struct-item">
+        <span class="no">/ 04</span>
+        <h4>防护单元</h4>
+        <p>与计量加热单元同材质面板，精确控制隔缝两侧温差，降低测试误差。</p>
+      </div>
+      <div class="struct-item">
+        <span class="no">/ 05</span>
+        <h4>外防护单元</h4>
+        <p>软木防护套构成外防护，使实验环境条件更稳定，提升测试精度。</p>
+      </div>
+      <div class="struct-item">
+        <span class="no">/ 06</span>
+        <h4>测量系统</h4>
+        <p>18B20 数字温度传感器 + 高精度直流功率传感器，数据采集结果更准确。</p>
+      </div>
+      <div class="struct-item">
+        <span class="no">/ 07</span>
+        <h4>压紧系统</h4>
+        <p>气动技术，气缸自动压紧试件，无需人工调整压紧力，装夹方便。</p>
+      </div>
+      <div class="struct-item">
+        <span class="no">/ 08</span>
+        <h4>制冷机构</h4>
+        <p>可迅速降低冷板温度，支持平均温度低于室温的检测，不受环境温度影响。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 操作说明 ===== -->
+<section id="operation">
+  <div class="grid-bg"></div>
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div>
+        <span class="sec-idx">04 / OPERATION</span>
+        <h2>操作<em>说明</em></h2>
+      </div>
+      <p>控制柜手动装夹 + 微机操作系统全流程控制，试验结束后自动生成检测记录。</p>
+    </div>
+
+    <div class="manual" data-reveal>
+      <div>
+        <h4>控制柜手动操作</h4>
+        <p>
+          接通电源，按下控制柜上<b>「系统启动」</b>按钮，显示器灯变绿；点动<b>「冷板松」</b>或<b>「冷板紧」</b>按钮，
+          即可打开或关闭试件装夹装置，便于实验人员安装与拆卸试件。
+        </p>
+        <p>
+          气动压紧系统自动施加压紧力，无需人工调整；装夹到位后即可进入微机操作流程。
+        </p>
+      </div>
+      <div>
+        <h4 style="font-size:13.5px;color:#cfe0f2">试验前确认</h4>
+        <div class="mini">
+          <div><i></i><span>环境温度 18–25 ℃，相对湿度 &lt; 50%</span></div>
+          <div><i></i><span>试件两面平整平行，厚度实测后录入</span></div>
+          <div><i></i><span>设备接地保护正常，冷板水路通畅</span></div>
+          <div><i></i><span>冷板给定温度 ≥ 环温 +10 ℃ 时关闭水制冷</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="steps" data-reveal style="--d:.08s;margin-top:clamp(26px,3vw,36px)">
+      <div class="step"><span class="n">01</span><p>连接微机系统，接通电源，启动电脑进入操作系统，双击导热系数图标进入<b>主界面</b>。</p></div>
+      <div class="step"><span class="n">02</span><p>设定试验编号、试件编号、试验日期、试件面积、试件厚度及计量板 / 防护板 / 冷板设定温度，<b>输入后按回车确认</b>。</p></div>
+      <div class="step"><span class="n">03</span><p>点击「系统 → 传感器」监控传感器是否正常。</p></div>
+      <div class="step"><span class="n">04</span><p>点击「系统 → 调试」打开调试界面，按温度条件切换水制冷 / 水泵 / 功率状态。</p></div>
+      <div class="step"><span class="n">05</span><p>点击「试验 → 开始」进入试验状态，过程曲线实时显示。</p></div>
+      <div class="step"><span class="n">06</span><p>「试验 → 采样记录」查看过程数据；「试验 → 试验记录」查看最后一次原始记录。</p></div>
+      <div class="step"><span class="n">07</span><p>点击「打印」输出检测记录；「试验 → 结束」退出，或等待试验自动结束。</p></div>
+      <div class="step"><span class="n">08</span><p>取出试件，断开电源，整理实验报告与原始数据。</p></div>
+    </div>
+
+    <div class="soft-head" data-reveal>
+      <span>SOFTWARE</span>
+      <h3>配套微机软件界面</h3>
+    </div>
+    <div class="soft-grid">
+      <div class="soft" data-reveal>
+        <img src="assets/soft-main.png" alt="主控界面与试验数据设定">
+        <div class="cap">主控界面 · 试验数据设定与过程曲线</div>
+      </div>
+      <div class="soft" data-reveal style="--d:.08s">
+        <img src="assets/soft-sensor.png" alt="传感器监控窗口">
+        <div class="cap">传感器监控 · 通道读数与厚度计算</div>
+      </div>
+      <div class="soft" data-reveal style="--d:.16s">
+        <img src="assets/soft-record.png" alt="采样记录窗口">
+        <div class="cap">采样记录 · 各阶段温度与导热系数</div>
+      </div>
+      <div class="soft" data-reveal style="--d:.24s">
+        <img src="assets/soft-debug.png" alt="调试界面">
+        <div class="cap">调试界面 · 水制冷 / 水泵 / 功率切换</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 安全与注意事项 ===== -->
+<section id="safety">
+  <div class="grid-bg"></div>
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div>
+        <span class="sec-idx">05 / SAFETY</span>
+        <h2>安全事项与<em>注意事项</em></h2>
+      </div>
+      <p>不遵守安全规定，产品功能可能受损并危及人身安全；维护前务必切断电源。</p>
+    </div>
+
+    <div class="note-grid">
+      <div class="note-card" data-reveal>
+        <h4>安全警告事项 <span>SAFETY PRECAUTIONS</span></h4>
+        <ul>
+          <li><i></i><span><b>勿在腐蚀性环境中使用：</b>不要在含有腐蚀性液体或气体处使用，否则将对产品造成损害。</span></li>
+          <li><i></i><span><b>勿在爆炸性环境下操作：</b>不要在放有易燃易爆品的地方使用，以免危及安全。</span></li>
+          <li><i></i><span><b>保护地线：</b>打开电源前确保接好保护地线，且应避免将零线用作保护地线。</span></li>
+          <li><i></i><span><b>供电电源：</b>电压须与额定值相符，标准为 AC220V±10%、50Hz；首次试机必须接入地线。</span></li>
+          <li><i></i><span><b>维护事项：</b>切断电源并拔下插头后方可维护、清洁或更换保险丝；内部清洁与故障修理须由专业人员操作，平时禁止打开机箱。</span></li>
+        </ul>
+      </div>
+
+      <div class="note-card" data-reveal style="--d:.1s">
+        <h4>日常注意事项 <span>NOTES</span></h4>
+        <ul>
+          <li><i></i><span>实验后应特别注意清洁和防锈维护。</span></li>
+          <li><i></i><span>设备安装调试后，经常检查控制箱的接地保护是否正常。</span></li>
+          <li><i></i><span>环境温度保持 <b>18–25 ℃</b>，相对湿度 <b>&lt; 50%</b>，环境与设备保持总体清洁。</span></li>
+          <li><i></i><span>保持水箱防冻液或水清洁，并定期更换。</span></li>
+          <li><i></i><span>定期核对功率传感器。</span></li>
+          <li><i></i><span>整机长时间停用时，拔去总电源插头，并注意防锈、防尘。</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 装箱与保修 ===== -->
+<section id="package">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div>
+        <span class="sec-idx">06 / PACKAGE</span>
+        <h2>装箱单与<em>保修</em></h2>
+      </div>
+      <p>标准装箱清单如下，不含可选组件；出厂一年内免费保修（易损件除外）。</p>
+    </div>
+
+    <div class="pack-grid">
+      <div data-reveal>
+        <table class="pack">
+          <thead><tr><th>名称</th><th>单位</th><th>数量</th></tr></thead>
+          <tbody>
+            <tr><td>主机</td><td>台</td><td>1</td></tr>
+            <tr><td>气泵</td><td>套</td><td>1</td></tr>
+            <tr><td>产品说明书</td><td>份</td><td>1</td></tr>
+            <tr><td>产品合格证</td><td>份</td><td>1</td></tr>
+          </tbody>
+        </table>
+        <p class="spec-note" style="margin-top:16px">如另选可选零部件，请在购机时一并检查确认。</p>
+      </div>
+
+      <div class="warranty" data-reveal style="--d:.1s">
+        <h4>产品保修</h4>
+        <ol>
+          <li>产品保证开箱合格；购买后一周内（凭发票日期）发现严重质量问题，经技术部门或授权经销商确认后免费更换。</li>
+          <li>请妥善保存保修卡，凭卡联系保修；出厂一年内免费保修（易损件除外），一年后实行有偿服务，凭卡可获优惠。</li>
+          <li>产品出现故障时，记录故障现象与参数并传真或电话至服务部门，公司将在 24 小时内答复并确认后续服务进程。</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 联系 ===== -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="contact-card" data-reveal>
+      <div class="contact-in">
+        <div>
+          <span class="sec-idx">07 / CONTACT</span>
+          <h2 style="margin-top:14px">需要选型建议或技术资料？
+            <span>提供试件材质、厚度与执行标准，我们给出配置方案、交期与报价说明。</span>
+          </h2>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="tel:01061208229">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.2a2 2 0 012.1-.5c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg>
+              <span>010-61208229</span>
+            </a>
+            <a class="btn btn-ghost" href="#spec"><span>查看完整参数</span></a>
+          </div>
+        </div>
+        <div class="info-list">
+          <div class="info-row"><span class="k">COMPANY</span><span class="v">北京天畅通达仪器有限公司</span></div>
+          <div class="info-row"><span class="k">PRODUCT</span><span class="v">TCDR-300 平板导热系数测定仪</span></div>
+          <div class="info-row"><span class="k">ADDRESS</span><span class="v">北京市丰台区造甲街 110 号 2 号新村企业集中办公区</span></div>
+          <div class="info-row"><span class="k">TEL</span><span class="v"><a href="tel:01061208229">（010）61208229</a></span></div>
+          <div class="info-row"><span class="k">FAX</span><span class="v">（010）61208230</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 北京天畅通达仪器有限公司 · BEIJING TIANCHANGTONGDA INSTRUMENT CO., LTD.</span>
+    <span class="links">
+      <a href="#about">产品概述</a>
+      <a href="#spec">技术参数</a>
+      <a href="#operation">操作说明</a>
+      <a href="#top">回到顶部</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var nav = document.getElementById('nav');
+  var bar = document.getElementById('progress');
+  var ticking = false;
+
+  function onScroll(){
+    if(ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      var y = window.scrollY || document.documentElement.scrollTop;
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
+      nav.classList.toggle('scrolled', y > 24);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  var burger = document.getElementById('burger');
+  var mm = document.getElementById('mobileMenu');
+  burger.addEventListener('click', function(){ mm.classList.toggle('open'); });
+  mm.addEventListener('click', function(e){ if(e.target.tagName === 'A') mm.classList.remove('open'); });
+
+  var items = document.querySelectorAll('[data-reveal]');
+  if('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {threshold:.12, rootMargin:'0px 0px -8% 0px'});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  var track = document.getElementById('marquee');
+  if(track){ track.innerHTML = track.innerHTML + track.innerHTML; }
+
+  var cvs = document.getElementById('heroCanvas');
+  if(cvs && !reduce){
+    var ctx = cvs.getContext('2d');
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var pts = [], W = 0, H = 0, raf = null;
+
+    function resize(){
+      var box = cvs.getBoundingClientRect();
+      W = box.width; H = box.height;
+      cvs.width = Math.floor(W * dpr); cvs.height = Math.floor(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.min(70, Math.max(24, Math.round(W / 22)));
+      pts = [];
+      for(var i = 0; i < n; i++){
+        pts.push({x:Math.random()*W, y:Math.random()*H,
+          vx:(Math.random()-.5)*.24, vy:(Math.random()-.5)*.24, r:Math.random()*1.5+.6});
+      }
+    }
+    function draw(){
+      ctx.clearRect(0,0,W,H);
+      for(var i=0;i<pts.length;i++){
+        var p=pts[i];
+        p.x+=p.vx; p.y+=p.vy;
+        if(p.x<0||p.x>W) p.vx*=-1;
+        if(p.y<0||p.y>H) p.vy*=-1;
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fillStyle='rgba(120,220,250,.55)'; ctx.fill();
+        for(var j=i+1;j<pts.length;j++){
+          var q=pts[j], dx=p.x-q.x, dy=p.y-q.y, d2=dx*dx+dy*dy;
+          if(d2<19000){
+            ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y);
+            ctx.strokeStyle='rgba(90,170,235,'+((1-d2/19000)*.22)+')';
+            ctx.lineWidth=.7; ctx.stroke();
+          }
+        }
+      }
+      raf = requestAnimationFrame(draw);
+    }
+    function start(){ if(!raf){ resize(); draw(); } }
+    function stop(){ if(raf){ cancelAnimationFrame(raf); raf=null; } }
+    resize(); start();
+    var rz;
+    window.addEventListener('resize', function(){ clearTimeout(rz); rz=setTimeout(resize,220); });
+    document.addEventListener('visibilitychange', function(){ if(document.hidden) stop(); else start(); });
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){
+        es.forEach(function(en){ if(en.isIntersecting) start(); else stop(); });
+      }, {threshold:0}).observe(cvs);
+    }
+  }
+})();
+</script>
+</body>
+</html>
+
